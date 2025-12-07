@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Vazquez Drywall | Bay Area Drywall Services</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Vazquez Drywall offers professional drywall installation, repair, custom designs, and level 5 finishes in the Bay Area, California. Licensed and reliable. Free estimates." />
+  <style>
+    :root {
+      --bg: #e2e3de;
+      --light: #f4f4f2;
+      --dark: #2a2b27;
+      --mid: #a5a59e;
+      --accent: #c62828; /* red like the handle */
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+        sans-serif;
+      background: var(--bg);
+      color: var(--dark);
+      line-height: 1.6;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: min(1100px, 100% - 40px);
+      margin: 0 auto;
+    }
+
+    header {
+      background: var(--light);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    header .inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 0;
+    }
+
+    .logo-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .logo-wrap img {
+      height: 48px;
+      width: auto;
+      display: block;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 20px;
+      font-size: 0.95rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    nav a:hover {
+      color: var(--accent);
+    }
+
+    /* Hero */
+    .hero {
+      background: radial-gradient(circle at top left, #ffffff, var(--light));
+      padding: 50px 0 60px;
+    }
+
+    .hero-inner {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.2fr);
+      gap: 30px;
+      align-items: center;
+    }
+
+    .hero-logo-box {
+      background: #ffffff;
+      border-radius: 18px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.12);
+      padding: 20px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .hero-logo-box img {
+      max-width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .hero-text h1 {
+      font-size: clamp(2.1rem, 3vw, 2.8rem);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    .hero-text h2 {
+      font-size: 1.1rem;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      color: var(--mid);
+      margin-bottom: 18px;
+    }
+
+    .hero-text p {
+      margin-bottom: 18px;
+      max-width: 34rem;
+    }
+
+    .hero-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 18px;
+      font-size: 0.9rem;
+    }
+
+    .badge {
+      background: var(--dark);
+      color: #fff;
+      border-radius: 999px;
+      padding: 6px 14px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .badge span {
+      font-size: 0.8rem;
+      opacity: 0.8;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+      border-radius: 999px;
+      padding: 10px 20px;
+      border: none;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      cursor: pointer;
+      font-size: 0.95rem;
+    }
+
+    .btn-primary:hover {
+      filter: brightness(1.05);
+    }
+
+    .hero-phone {
+      font-size: 0.95rem;
+    }
+
+    .hero-phone strong {
+      font-weight: 700;
+    }
+
+    main section {
+      padding: 40px 0;
+    }
+
+    main h3 {
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      font-size: 0.9rem;
+      color: var(--mid);
+      margin-bottom: 6px;
+    }
+
+    main h2 {
+      font-size: 1.6rem;
+      margin-bottom: 20px;
+    }
+
+    /* Services */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: #ffffff;
+      border-radius: 16px;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.06);
+      padding: 18px 18px 16px;
+    }
+
+    .card h4 {
+      margin-bottom: 8px;
+      font-size: 1.1rem;
+    }
+
+    .card p {
+      font-size: 0.95rem;
+      color: #444;
+    }
+
+    /* Gray band */
+    .band {
+      background: #d4d5cf;
+    }
+
+    .check-list {
+      list-style: none;
+      display: grid;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .check-list li::before {
+      content: "✔";
+      color: var(--accent);
+      margin-right: 8px;
+      font-weight: 700;
+    }
+
+    /* Gallery placeholder */
+    .gallery-placeholder {
+      background: #ffffff;
+      border-radius: 16px;
+      padding: 18px;
+      text-align: center;
+      border: 1px dashed var(--mid);
+      font-size: 0.95rem;
+    }
+
+    /* Contact */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+      gap: 25px;
+    }
+
+    .contact-box {
+      background: #ffffff;
+      border-radius: 16px;
+      padding: 18px;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.06);
+      font-size: 0.95rem;
+    }
+
+    footer {
+      background: var(--dark);
+      color: #ffffff;
+      padding: 16px 0;
+      font-size: 0.85rem;
+    }
+
+    footer .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+      align-items: center;
+    }
+
+    /* Responsive */
+    @media (max-width: 800px) {
+      .hero-inner {
+        grid-template-columns: 1fr;
+      }
+      header .inner {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+      }
+      nav ul {
+        gap: 12px;
+        font-size: 0.85rem;
+      }
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+      .hero {
+        padding-top: 30px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container inner">
+      <div class="logo-wrap">
+        <!-- Replace src path with your actual logo file name -->
+        <img src="LOGO.png" alt="Vazquez Drywall logo" />
+        <div>
+          <strong>VAZQUEZ DRYWALL</strong><br />
+          <span style="font-size: 0.8rem; letter-spacing: 0.12em; text-transform: uppercase;">
+            Bay Area Drywall Services
+          </span>
+        </div>
+      </div>
+      <nav>
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#gallery">Gallery</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="home">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero-inner">
+        <div class="hero-logo-box">
+          <img src="LOGO.png" alt="Vazquez Drywall logo large" />
+        </div>
+        <div class="hero-text">
+          <h2>Professional Drywall</h2>
+          <h1>VAZQUEZ DRYWALL</h1>
+          <p>
+            Reliable drywall installation, repair, and custom finishes for homes and businesses
+            in the Bay Area, California. Clean work, honest pricing, and licensed service you can trust.
+          </p>
+          <div class="hero-badges">
+            <div class="badge">
+              LIC# 1084178 <span>Licensed &amp; Insured</span>
+            </div>
+            <div class="badge">
+              Bay Area <span>California</span>
+            </div>
+          </div>
+          <div class="hero-actions">
+            <a href="tel:+16503996467">
+              <button class="btn-primary">Call for a Free Estimate</button>
+            </a>
+            <div class="hero-phone">
+              <span>Available every day, 6:00 AM – 6:00 PM</span><br />
+              <strong>+1 (650) 399-6467</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Services -->
+    <section id="services">
+      <div class="container">
+        <h3>Services</h3>
+        <h2>Drywall Services We Offer</h2>
+        <div class="services-grid">
+          <div class="card">
+            <h4>Drywall Installation</h4>
+            <p>New construction and remodeling projects, installed straight, solid, and ready for finishing.</p>
+          </div>
+          <div class="card">
+            <h4>Drywall Repair</h4>
+            <p>Repairs for holes, cracks, and water-damaged drywall, blended to match your existing walls.</p>
+          </div>
+          <div class="card">
+            <h4>Ceilings &amp; Textures</h4>
+            <p>Ceiling finishing and a variety of textures, prepared smoothly and ready for paint.</p>
+          </div>
+          <div class="card">
+            <h4>Framing &amp; Wall Modifications</h4>
+            <p>Small framing adjustments, wall modifications, and patching to restore clean, straight surfaces.</p>
+          </div>
+          <div class="card">
+            <h4>Custom Designs &amp; Level 5 Finishes</h4>
+            <p>High-end custom drywall details and level 5 smooth finishes for premium homes and commercial spaces.</p>
+          </div>
+          <div class="card">
+            <h4>Prep Work for Painting</h4>
+            <p>Surface preparation, sanding, and smoothing so your paint goes on clean and even.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Why Us -->
+    <section class="band">
+      <div class="container">
+        <h3>Why Choose Us</h3>
+        <h2>Why Vazquez Drywall</h2>
+        <ul class="check-list">
+          <li>Licensed and insured – LIC# 1084178</li>
+          <li>Clean, detailed workmanship in every project</li>
+          <li>Clear communication and honest pricing</li>
+          <li>On-time, reliable service across the Bay Area</li>
+          <li>Free estimates for all jobs, big or small</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Gallery -->
+    <section id="gallery">
+      <div class="container">
+        <h3>Gallery</h3>
+        <h2>Our Work</h2>
+        <div class="gallery-placeholder">
+          Photos of our projects are coming soon. We’ll be adding before-and-after
+          pictures so you can see the quality of our drywall work.
+        </div>
+      </div>
+    </section>
+
+    <!-- Service Area & Contact -->
+    <section id="contact">
+      <div class="container contact-grid">
+        <div>
+          <h3>Service Area</h3>
+          <h2>Bay Area, California</h2>
+          <p>
+            We proudly serve the Bay Area and surrounding cities in California.
+            Contact us to confirm if we can visit your location.
+          </p>
+        </div>
+        <div class="contact-box">
+          <h3>Contact</h3>
+          <h2>Contact Us for a Free Estimate</h2>
+          <p>
+            📞 Phone: <strong>+1 (650) 399-6467</strong><br />
+            🕒 Hours: <strong>Every day, 6:00 AM – 6:00 PM</strong><br />
+            📧 Email: <em>(to be added)</em>
+          </p>
+          <p style="margin-top: 10px;">
+            Call us today and tell us about your project. You can send photos, and we’ll
+            recommend the best solution and give you a fast, honest estimate.
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div>© <span id="year"></span> Vazquez Drywall. All rights reserved.</div>
+      <div>LIC# 1084178 • Bay Area, California</div>
+    </div>
+    <script>
+      document.getElementById("year").textContent = new Date().getFullYear();
+    </script>
+  </footer>
+</body>
+</html>
